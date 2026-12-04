@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0f1c2a">
+  <title>Piyasa Paneli | Piyasa Pusula</title>
+  <style>
+    * { box-sizing: border-box; }
+    body { margin: 0; background: #0f1c2a; color: #eef4fa; font: 1rem/1.55 system-ui, sans-serif; }
+    header, main, footer { width: min(100% - 2rem, 70rem); margin-inline: auto; }
+    header { display: flex; justify-content: space-between; align-items: center; padding-block: 1.1rem; border-bottom: 1px solid #2a4056; }
+    main { padding-block: clamp(1.8rem, 6vw, 4rem) 1.5rem; }
+    h1 { margin: 0; font-size: clamp(2rem, 7vw, 3.5rem); line-height: 1.15; }
+    p { color: #becddd; }
+    a { color: #f0b43a; text-underline-offset: .2em; }
+    a:focus-visible { outline: 2px solid #f0b43a; outline-offset: 4px; }
+    .market { overflow: hidden; border: 1px solid #2a4056; border-radius: 1rem; background: #131722; }
+    .tradingview-widget-container__widget { height: 31rem; }
+    footer { border-top: 1px solid #2a4056; padding-block: 1rem 2rem; font-size: .9rem; color: #becddd; }
+  </style>
+</head>
+<body>
+  <header>
+    <strong>Piyasa Pusula</strong>
+    <a href="../">Ana sayfa</a>
+  </header>
+  <main>
+    <h1>Piyasa Paneli</h1>
+    <p>Endeks, emtia ve döviz fiyatlarını takip edin. Veriler, piyasa ve sembole göre gecikmeli olabilir.</p>
+    <section class="market" aria-label="Piyasa fiyatları">
+      <div class="tradingview-widget-container">
+        <div class="tradingview-widget-container__widget"></div>
+        <script src="https://s3.tradingview.com/external-embedding/embed-widget-market-quotes.js" async>
+          {
+            "width": "100%",
+            "height": "100%",
+            "symbolsGroups": [
+              {
+                "name": "Endeksler",
+                "originalName": "Indices",
+                "symbols": [
+                  {
+                    "name": "FOREXCOM:NSXUSD",
+                    "displayName": "Nasdaq 100"
+                  },
+                  {
+                    "name": "FOREXCOM:SPXUSD",
+                    "displayName": "S&P 500"
+                  },
+                  {
+                    "name": "TVC:DAX",
+                    "displayName": "DAX"
+                  },
+                  {
+                    "name": "BIST:XU100",
+                    "displayName": "BIST 100"
+                  }
+                ]
+              },
+              {
+                "name": "Emtialar",
+                "originalName": "Commodities",
+                "symbols": [
+                  {
+                    "name": "OANDA:XAUUSD",
+                    "displayName": "Ons altın"
+                  },
+                  {
+                    "name": "OANDA:XAGUSD",
+                    "displayName": "Ons gümüş"
+                  },
+                  {
+                    "name": "TVC:UKOIL",
+                    "displayName": "Brent petrol"
+                  }
+                ]
+              },
+              {
+                "name": "Döviz",
+                "originalName": "Forex",
+                "symbols": [
+                  {
+                    "name": "FX:EURUSD",
+                    "displayName": "EUR/USD"
+                  },
+                  {
+                    "name": "FX:USDJPY",
+                    "displayName": "USD/JPY"
+                  },
+                  {
+                    "name": "FX_IDC:USDTRY",
+                    "displayName": "USD/TRY"
+                  }
+                ]
+              }
+            ],
+            "showSymbolLogo": true,
+            "colorTheme": "dark",
+            "isTransparent": false,
+            "locale": "tr"
+          }
+        </script>
+      </div>
+    </section>
+    <p><a href="https://tr.tradingview.com/markets/">Piyasaları TradingView’de aç</a></p>
+  </main>
+  <footer>Veri kaynağı TradingView. Yatırım tavsiyesi değildir.</footer>
+</body>
+</html>
